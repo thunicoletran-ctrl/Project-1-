@@ -6,31 +6,111 @@
     <title>Minh Thu Nicole Tran</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            overflow: hidden;
         }
         .container {
             text-align: center;
-            background: white;
+            background: rgba(255, 255, 255, 0.95);
             padding: 3rem;
-            border-radius: 10px;
+            border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+            border: 3px solid #ff69b4;
         }
         h1 {
-            color: #333;
+            color: #ff1493;
             margin: 0;
             font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+        .decorations {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .butterfly {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: fly 8s linear infinite;
+        }
+        @keyframes fly {
+            0% { 
+                left: -50px; 
+                top: 20%; 
+                transform: rotate(0deg);
+            }
+            25% {
+                top: 60%;
+                transform: rotate(10deg);
+            }
+            50% {
+                top: 30%;
+                transform: rotate(-10deg);
+            }
+            75% {
+                top: 70%;
+                transform: rotate(5deg);
+            }
+            100% { 
+                left: 110%; 
+                top: 40%;
+                transform: rotate(0deg);
+            }
+        }
+        .heart {
+            position: absolute;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .star {
+            position: absolute;
+            animation: twinkle 1.5s ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
         }
     </style>
 </head>
 <body>
+    <!-- Butterflies -->
+    <div class="butterfly" style="animation-delay: 0s;">🦋</div>
+    <div class="butterfly" style="animation-delay: 3s; animation-duration: 10s;">🦋</div>
+    <div class="butterfly" style="animation-delay: 6s; animation-duration: 12s;">🦋</div>
+    
+    <!-- Hearts -->
+    <div class="heart decorations" style="top: 10%; left: 15%; animation-delay: 0s;">💖</div>
+    <div class="heart decorations" style="top: 20%; right: 10%; animation-delay: 0.5s;">💕</div>
+    <div class="heart decorations" style="bottom: 15%; left: 10%; animation-delay: 1s;">💗</div>
+    <div class="heart decorations" style="bottom: 25%; right: 15%; animation-delay: 1.5s;">💝</div>
+    <div class="heart decorations" style="top: 50%; left: 5%; animation-delay: 0.8s;">💓</div>
+    <div class="heart decorations" style="top: 60%; right: 8%; animation-delay: 1.2s;">💞</div>
+    
+    <!-- Stars -->
+    <div class="star decorations" style="top: 15%; left: 25%; animation-delay: 0s;">⭐</div>
+    <div class="star decorations" style="top: 25%; right: 20%; animation-delay: 0.3s;">✨</div>
+    <div class="star decorations" style="bottom: 20%; left: 20%; animation-delay: 0.6s;">🌟</div>
+    <div class="star decorations" style="bottom: 30%; right: 25%; animation-delay: 0.9s;">💫</div>
+    <div class="star decorations" style="top: 40%; left: 12%; animation-delay: 0.4s;">⭐</div>
+    <div class="star decorations" style="top: 70%; right: 18%; animation-delay: 0.7s;">✨</div>
+    
     <div class="container">
-        <h1>Minh Thu Nicole Tran</h1>
+        <h1>✨ Minh Thu Nicole Tran ✨</h1>
     </div>
 </body>
 </html>
