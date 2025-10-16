@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏦 Invoice Bank Verification</h1>
+        </header>
+
+        <main>
+            <div class="error-page">
+                <div class="error-icon">⚠️</div>
+                <h2><%= error.status || 500 %></h2>
+                <h3><%= title %></h3>
+                <p><%= message %></p>
+                
+                <% if (error.stack && typeof error.stack === 'string') { %>
+                    <details class="error-details">
+                        <summary>Technical Details</summary>
+                        <pre><%= error.stack %></pre>
+                    </details>
+                <% } %>
+                
+                <a href="/" class="btn-primary">Return to Home</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Invoice Bank Verification System</p>
+        </footer>
+    </div>
+</body>
+</html>
