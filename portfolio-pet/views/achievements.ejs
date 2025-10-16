@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Portfolio Pet</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/dashboard" class="nav-brand">🐾 Portfolio Pet</a>
+            <ul class="nav-menu">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/pet">My Pet</a></li>
+                <li><a href="/portfolio">Portfolio</a></li>
+                <li><a href="/achievements" class="active">Achievements</a></li>
+                <li><a href="/auth/logout" class="btn-logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="achievements-container">
+            <h1>Achievements 🏆</h1>
+            
+            <div class="achievements-summary">
+                <p>
+                    <strong><%= achievements.filter(a => a.unlocked).length %></strong> of 
+                    <strong><%= achievements.length %></strong> achievements unlocked
+                </p>
+            </div>
+
+            <div class="achievements-grid">
+                <% achievements.forEach(achievement => { %>
+                    <div class="achievement-card <%= achievement.unlocked ? 'unlocked' : 'locked' %>">
+                        <div class="achievement-icon"><%= achievement.icon %></div>
+                        <h3><%= achievement.name %></h3>
+                        <p><%= achievement.description %></p>
+                        <div class="achievement-points">
+                            <%= achievement.reward_points %> points
+                        </div>
+                        <% if (achievement.unlocked) { %>
+                            <div class="achievement-unlocked">
+                                ✓ Unlocked <%= new Date(achievement.unlocked_at).toLocaleDateString() %>
+                            </div>
+                        <% } else { %>
+                            <div class="achievement-locked">
+                                🔒 Locked
+                            </div>
+                        <% } %>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Portfolio Pet. Making investing fun and engaging!</p>
+    </footer>
+</body>
+</html>

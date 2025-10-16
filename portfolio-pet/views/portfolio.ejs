@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Portfolio Pet</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/dashboard" class="nav-brand">🐾 Portfolio Pet</a>
+            <ul class="nav-menu">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/pet">My Pet</a></li>
+                <li><a href="/portfolio" class="active">Portfolio</a></li>
+                <li><a href="/achievements">Achievements</a></li>
+                <li><a href="/auth/logout" class="btn-logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="portfolio-container">
+            <h1>Portfolio Overview 📊</h1>
+
+            <div class="portfolio-grid">
+                <div class="card portfolio-stats-card">
+                    <h2>Current Value</h2>
+                    <div class="portfolio-value-large">
+                        $<span id="totalValue"><%= parseFloat(portfolio.total_value).toFixed(2) %></span>
+                    </div>
+                    
+                    <div class="portfolio-changes">
+                        <div class="change-item <%= portfolio.daily_change >= 0 ? 'positive' : 'negative' %>">
+                            <span class="label">Daily Change</span>
+                            <span class="value" id="dailyChange">
+                                <%= portfolio.daily_change >= 0 ? '+' : '' %>$<%= parseFloat(portfolio.daily_change).toFixed(2) %>
+                                (<%= portfolio.daily_change_percent >= 0 ? '+' : '' %><%= parseFloat(portfolio.daily_change_percent).toFixed(2) %>%)
+                            </span>
+                        </div>
+                        
+                        <div class="change-item <%= portfolio.total_gain_loss >= 0 ? 'positive' : 'negative' %>">
+                            <span class="label">Total Gain/Loss</span>
+                            <span class="value" id="totalGainLoss">
+                                <%= portfolio.total_gain_loss >= 0 ? '+' : '' %>$<%= parseFloat(portfolio.total_gain_loss).toFixed(2) %>
+                                (<%= portfolio.total_gain_loss_percent >= 0 ? '+' : '' %><%= parseFloat(portfolio.total_gain_loss_percent).toFixed(2) %>%)
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="last-updated">
+                        Last updated: <%= new Date(portfolio.last_updated).toLocaleString() %>
+                    </p>
+
+                    <div class="portfolio-actions">
+                        <button class="btn btn-primary" onclick="simulatePortfolio()">🎲 Simulate Change</button>
+                        <button class="btn btn-secondary" onclick="refreshPortfolio()">🔄 Refresh</button>
+                    </div>
+
+                    <div id="portfolioMessage" class="message"></div>
+                </div>
+
+                <div class="card portfolio-chart-card">
+                    <h2>Performance History</h2>
+                    <canvas id="portfolioChart"></canvas>
+                    <p class="chart-note">Last 30 data points</p>
+                </div>
+            </div>
+
+            <div class="card portfolio-history-card">
+                <h2>Recent History</h2>
+                <div class="history-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Value</th>
+                                <th>Change</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (history.length > 0) { %>
+                                <% history.forEach(record => { %>
+                                    <tr>
+                                        <td><%= new Date(record.recorded_at).toLocaleString() %></td>
+                                        <td>$<%= parseFloat(record.total_value).toFixed(2) %></td>
+                                        <td class="<%= record.daily_change >= 0 ? 'positive' : 'negative' %>">
+                                            <%= record.daily_change ? (record.daily_change >= 0 ? '+' : '') + '$' + parseFloat(record.daily_change).toFixed(2) : 'N/A' %>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="3" class="no-data">No history data yet</td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Portfolio Pet. Making investing fun and engaging!</p>
+    </footer>
+
+    <script src="/js/portfolio.js"></script>
+</body>
+</html>

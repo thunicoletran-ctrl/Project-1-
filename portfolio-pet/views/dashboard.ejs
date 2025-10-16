@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Portfolio Pet</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <% if (user) { %>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/dashboard" class="nav-brand">🐾 Portfolio Pet</a>
+            <ul class="nav-menu">
+                <li><a href="/dashboard" class="active">Dashboard</a></li>
+                <li><a href="/pet">My Pet</a></li>
+                <li><a href="/portfolio">Portfolio</a></li>
+                <li><a href="/achievements">Achievements</a></li>
+                <li><a href="/auth/logout" class="btn-logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    <% } %>
+
+    <main class="main-content">
+        <div class="dashboard-container">
+            <h1>Welcome back, <%= user.username %>! 👋</h1>
+
+            <div class="dashboard-grid">
+                <!-- Pet Preview -->
+                <div class="card pet-preview-card">
+                    <h2>Your Pet</h2>
+                    <% if (pet) { %>
+                        <div class="pet-display">
+                            <div class="pet-emoji">
+                                <% 
+                                const stages = {1: '🥚', 2: '🐣', 3: '🐥', 4: '🐦', 5: '🦅'};
+                                const petEmoji = stages[pet.evolution_stage] || '🥚';
+                                %>
+                                <%= petEmoji %>
+                            </div>
+                            <h3><%= pet.name %></h3>
+                            <p class="pet-level">Level <%= pet.level %></p>
+                            <div class="pet-stats-mini">
+                                <div class="stat-bar">
+                                    <span>❤️ Health</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill health" style="width: <%= pet.health %>%"></div>
+                                    </div>
+                                    <span><%= pet.health %>%</span>
+                                </div>
+                                <div class="stat-bar">
+                                    <span>😊 Happiness</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill happiness" style="width: <%= pet.happiness %>%"></div>
+                                    </div>
+                                    <span><%= pet.happiness %>%</span>
+                                </div>
+                            </div>
+                            <a href="/pet" class="btn btn-primary">Visit Pet</a>
+                        </div>
+                    <% } else { %>
+                        <div class="no-pet">
+                            <p>You don't have a pet yet!</p>
+                            <a href="/pet" class="btn btn-primary">Create Your Pet</a>
+                        </div>
+                    <% } %>
+                </div>
+
+                <!-- Portfolio Summary -->
+                <div class="card portfolio-summary-card">
+                    <h2>Portfolio Summary</h2>
+                    <div class="portfolio-value">
+                        <span class="label">Total Value</span>
+                        <span class="value">$<%= parseFloat(portfolio.total_value).toFixed(2) %></span>
+                    </div>
+                    <div class="portfolio-change <%= portfolio.daily_change >= 0 ? 'positive' : 'negative' %>">
+                        <span class="label">Daily Change</span>
+                        <span class="value">
+                            <%= portfolio.daily_change >= 0 ? '+' : '' %>$<%= parseFloat(portfolio.daily_change).toFixed(2) %>
+                            (<%= portfolio.daily_change_percent >= 0 ? '+' : '' %><%= parseFloat(portfolio.daily_change_percent).toFixed(2) %>%)
+                        </span>
+                    </div>
+                    <div class="portfolio-total <%= portfolio.total_gain_loss >= 0 ? 'positive' : 'negative' %>">
+                        <span class="label">Total Gain/Loss</span>
+                        <span class="value">
+                            <%= portfolio.total_gain_loss >= 0 ? '+' : '' %>$<%= parseFloat(portfolio.total_gain_loss).toFixed(2) %>
+                        </span>
+                    </div>
+                    <a href="/portfolio" class="btn btn-secondary">View Details</a>
+                </div>
+
+                <!-- Achievements -->
+                <div class="card achievements-card">
+                    <h2>Achievements</h2>
+                    <div class="achievement-count">
+                        <span class="count"><%= achievementCount %></span>
+                        <span class="label">Unlocked</span>
+                    </div>
+                    <a href="/achievements" class="btn btn-secondary">View All</a>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card activity-card">
+                <h2>Recent Activity</h2>
+                <div class="activity-list">
+                    <% if (activities.length > 0) { %>
+                        <% activities.forEach(activity => { %>
+                            <div class="activity-item">
+                                <span class="activity-type"><%= activity.activity_type %></span>
+                                <span class="activity-desc"><%= activity.description %></span>
+                                <span class="activity-points">+<%= activity.points_earned %> pts</span>
+                                <span class="activity-time"><%= new Date(activity.created_at).toLocaleString() %></span>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <p class="no-activity">No recent activity</p>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Portfolio Pet. Making investing fun and engaging!</p>
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

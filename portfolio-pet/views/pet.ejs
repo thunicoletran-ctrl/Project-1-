@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Portfolio Pet</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/dashboard" class="nav-brand">🐾 Portfolio Pet</a>
+            <ul class="nav-menu">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/pet" class="active">My Pet</a></li>
+                <li><a href="/portfolio">Portfolio</a></li>
+                <li><a href="/achievements">Achievements</a></li>
+                <li><a href="/auth/logout" class="btn-logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="pet-container">
+            <% if (pet) { %>
+                <div class="pet-main-card">
+                    <div class="pet-display-large" id="petDisplay">
+                        <% 
+                        const stages = {1: '🥚', 2: '🐣', 3: '🐥', 4: '🐦', 5: '🦅'};
+                        const petEmoji = stages[pet.evolution_stage] || '🥚';
+                        %>
+                        <div class="pet-emoji-large" id="petEmoji"><%= petEmoji %></div>
+                    </div>
+                    
+                    <h2 class="pet-name"><%= pet.name %></h2>
+                    <p class="pet-level">Level <%= pet.level %> | Stage <%= pet.evolution_stage %></p>
+
+                    <div class="pet-stats">
+                        <div class="stat-item">
+                            <label>❤️ Health</label>
+                            <div class="progress-bar">
+                                <div class="progress-fill health" id="healthBar" style="width: <%= pet.health %>%"></div>
+                            </div>
+                            <span id="healthValue"><%= pet.health %>%</span>
+                        </div>
+
+                        <div class="stat-item">
+                            <label>😊 Happiness</label>
+                            <div class="progress-bar">
+                                <div class="progress-fill happiness" id="happinessBar" style="width: <%= pet.happiness %>%"></div>
+                            </div>
+                            <span id="happinessValue"><%= pet.happiness %>%</span>
+                        </div>
+
+                        <div class="stat-item">
+                            <label>🍖 Hunger</label>
+                            <div class="progress-bar">
+                                <div class="progress-fill hunger" id="hungerBar" style="width: <%= pet.hunger %>%"></div>
+                            </div>
+                            <span id="hungerValue"><%= pet.hunger %>%</span>
+                        </div>
+
+                        <div class="stat-item">
+                            <label>⭐ Experience</label>
+                            <div class="progress-bar">
+                                <% const expPercent = (pet.experience % (pet.level * 100)) / (pet.level * 100) * 100; %>
+                                <div class="progress-fill experience" id="expBar" style="width: <%= expPercent %>%"></div>
+                            </div>
+                            <span id="expValue"><%= pet.experience %> / <%= pet.level * 100 %></span>
+                        </div>
+                    </div>
+
+                    <div class="pet-actions">
+                        <button class="btn btn-primary" onclick="feedPet()">🍖 Feed</button>
+                        <button class="btn btn-primary" onclick="playWithPet()">🎮 Play</button>
+                        <button class="btn btn-secondary" onclick="updateFromPortfolio()">📊 Sync Portfolio</button>
+                    </div>
+
+                    <div id="petMessage" class="pet-message"></div>
+                </div>
+
+                <div class="pet-info-card">
+                    <h3>Pet Info</h3>
+                    <p><strong>Created:</strong> <%= new Date(pet.created_at).toLocaleDateString() %></p>
+                    <p><strong>Last Fed:</strong> <%= pet.last_fed ? new Date(pet.last_fed).toLocaleString() : 'Never' %></p>
+                    <p><strong>Last Played:</strong> <%= pet.last_played ? new Date(pet.last_played).toLocaleString() : 'Never' %></p>
+                    
+                    <h4>Evolution Stages</h4>
+                    <ul class="evolution-list">
+                        <li class="<%= pet.evolution_stage >= 1 ? 'unlocked' : '' %>">🥚 Egg (Level 1)</li>
+                        <li class="<%= pet.evolution_stage >= 2 ? 'unlocked' : '' %>">🐣 Baby (Level 5)</li>
+                        <li class="<%= pet.evolution_stage >= 3 ? 'unlocked' : '' %>">🐥 Teen (Level 10)</li>
+                        <li class="<%= pet.evolution_stage >= 4 ? 'unlocked' : '' %>">🐦 Adult (Level 20)</li>
+                        <li class="<%= pet.evolution_stage >= 5 ? 'unlocked' : '' %>">🦅 Master (Level 30)</li>
+                    </ul>
+                </div>
+            <% } else { %>
+                <div class="create-pet-card">
+                    <h2>Create Your Pet! 🐾</h2>
+                    <p>Start your investment journey with a virtual companion</p>
+                    
+                    <form id="createPetForm" onsubmit="createPet(event)">
+                        <div class="form-group">
+                            <label for="petName">Pet Name</label>
+                            <input type="text" id="petName" name="name" required maxlength="100" placeholder="Enter a name for your pet">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Create Pet</button>
+                    </form>
+                    
+                    <div id="createMessage" class="message"></div>
+                </div>
+            <% } %>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Portfolio Pet. Making investing fun and engaging!</p>
+    </footer>
+
+    <script src="/js/pet.js"></script>
+</body>
+</html>
